@@ -41,11 +41,7 @@ namespace LDtkUnity.Editor
 
         public static void Resize(Texture2D tex, int width, int height)
         {
-#if UNITY_2021_2_OR_NEWER
             tex.Reinitialize(width, height);
-#else
-            tex.Resize(width, height);
-#endif
         }
         
         public static void ResizeStretch(Texture2D source, int newWidth, int newHeight, FilterMode filterMode = FilterMode.Trilinear)

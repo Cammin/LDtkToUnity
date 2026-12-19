@@ -6,16 +6,12 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
+using UnityEditor.AssetImporters;
 
 #if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
 using UnityEditor.U2D.Aseprite;
 #endif
 
-#if UNITY_2020_2_OR_NEWER
-using UnityEditor.AssetImporters;
-#else
-using UnityEditor.Experimental.AssetImporters;
-#endif
 
 namespace LDtkUnity.Editor
 {
