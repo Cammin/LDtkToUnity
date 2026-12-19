@@ -32,7 +32,7 @@ namespace LDtkUnity.Editor
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("Tilemap.SetTiles");
-            SetTiles(Map, tiles);
+            Map.SetTiles(tiles, true);
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("CompressBounds");
@@ -50,15 +50,6 @@ namespace LDtkUnity.Editor
                 }
             }
             LDtkProfiler.EndSample();
-        }
-
-        public static void SetTiles(Tilemap tilemap, TileChangeData[] tiles)
-        {
-#if UNITY_2021_2_OR_NEWER
-            tilemap.SetTiles(tiles, true);
-#else
-            TileChangeData.Apply(tilemap, tiles);
-#endif
         }
     }
 }

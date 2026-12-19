@@ -153,7 +153,7 @@ namespace LDtkUnity.Editor
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("Tilemap.SetTiles");
-            TilemapTilesBuilder.SetTiles(Map, tileAssets);
+            Map.SetTiles(tileAssets, true);
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("Output.Dispose");

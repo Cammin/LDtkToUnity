@@ -45,12 +45,6 @@ namespace LDtkUnity.Editor
                 Logger.LogError(e.ToString());
                 FailImport();
             }
-            finally
-            {
-#if !UNITY_2022_2_OR_NEWER
-                Logger._entries.WriteTheEntries();
-#endif
-            }
 
             //serialize dependencies to display them in the inspector for easier dependency tracking.
             LDtkProfiler.BeginSample("SerializeStringDependencies");

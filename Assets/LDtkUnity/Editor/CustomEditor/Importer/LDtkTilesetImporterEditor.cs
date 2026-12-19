@@ -153,11 +153,7 @@ namespace LDtkUnity.Editor
                         var dialogText = $"Unapplied import settings for \'{_importer.assetPath}\'.\nApply and continue to sprite editor or cancel.";
                         if (EditorUtility.DisplayDialog("Unapplied import settings", dialogText, "Apply", "Cancel"))
                         {
-#if UNITY_2022_2_OR_NEWER
                             SaveChanges();
-#else
-                            ApplyAndImport();
-#endif
                             InternalEditorBridge.ShowSpriteEditorWindow(this.assetTarget);
 
                             // We re-imported the asset which destroyed the editor, so we can't keep running the UI here.

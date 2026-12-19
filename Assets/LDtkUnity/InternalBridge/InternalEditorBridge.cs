@@ -47,11 +47,7 @@ namespace LDtkUnity.InternalBridge
 
         public static void ShowSpriteEditorWindow(UnityEngine.Object obj = null)
         {
-#if UNITY_2020_2_OR_NEWER
             SpriteUtilityWindow.ShowSpriteEditorWindow(obj);
-#else
-            SpriteUtilityWindow.ShowSpriteEditorWindow();
-#endif
         }
         /*public static void ApplySpriteEditorWindow()
         {

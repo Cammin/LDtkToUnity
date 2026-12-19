@@ -5,9 +5,6 @@ using UnityEngine;
 
 namespace LDtkUnity.Editor
 {
-    #if !UNITY_2021_2_OR_NEWER
-    [InitializeOnLoad]
-    #endif
     internal static class LDtkIconUtility
     {
         private const string PATH_ROOT = "Icons/";
@@ -40,7 +37,6 @@ namespace LDtkUnity.Editor
         
         private static readonly Dictionary<string, Texture2D> CachedIcons = new Dictionary<string, Texture2D>();
         
-#if UNITY_2021_2_OR_NEWER
         private class Cacher : AssetPostprocessor
         {
             private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths, bool didDomainReload)
@@ -51,12 +47,6 @@ namespace LDtkUnity.Editor
                 }
             }
         }
-#else
-        static LDtkIconUtility()
-        {
-            EditorApplication.delayCall += CacheAllIcons;
-        }
-#endif
         
         private static void CacheAllIcons()
         {

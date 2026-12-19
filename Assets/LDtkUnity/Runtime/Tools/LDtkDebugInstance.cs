@@ -9,13 +9,7 @@ using Object = UnityEngine.Object;
 
 #if UNITY_EDITOR
 using UnityEditor;
-
-#if UNITY_2020_2_OR_NEWER
 using UnityEditor.AssetImporters;
-#else
-using UnityEditor.Experimental.AssetImporters;
-#endif
-
 #endif
 
 namespace LDtkUnity
@@ -43,10 +37,6 @@ namespace LDtkUnity
             
             msg = LDtkDebug.Format(msg) + '\n' + StackTraceUtility.ExtractStackTrace();
             _ctx.LogImportError(msg, obj);
-            
-    #if !UNITY_2022_2_OR_NEWER
-            _entries.Log(msg, ImportLogFlags.Error);
-    #endif
 #endif
         }
         
@@ -61,10 +51,6 @@ namespace LDtkUnity
             msg = LDtkDebug.Format(msg) + '\n' + StackTraceUtility.ExtractStackTrace();
 
             _ctx.LogImportWarning(msg, obj);
-            
-    #if !UNITY_2022_2_OR_NEWER
-            _entries.Log(msg, ImportLogFlags.Warning);
-    #endif
 #endif
         }
         

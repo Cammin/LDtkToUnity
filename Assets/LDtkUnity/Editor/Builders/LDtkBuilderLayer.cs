@@ -88,12 +88,7 @@ namespace LDtkUnity.Editor
             }
 
             bool usedByComposite = collider.GetComponent<CompositeCollider2D>();
-            
-#if UNITY_2023_1_OR_NEWER
             collider.compositeOperation = usedByComposite ? Collider2D.CompositeOperation.Merge : Collider2D.CompositeOperation.None;
-#else
-            collider.usedByComposite = usedByComposite;
-#endif
             return true;
         }
     }

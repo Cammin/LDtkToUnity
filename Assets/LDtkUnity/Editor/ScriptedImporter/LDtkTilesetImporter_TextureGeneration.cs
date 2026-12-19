@@ -101,7 +101,7 @@ namespace LDtkUnity.Editor
             //the reason to make a copy is that ReadRawPixels doesn't work otherwise, is a tricky procedure
             Texture2D copy;
             
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
             if (_srcAsepriteImporter)
             {
                 Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(PathToTexture(assetPath));
@@ -172,7 +172,7 @@ namespace LDtkUnity.Editor
         private static readonly int[] MaxSizes = new[] { 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384 };
         private bool HasTextureIssue(TextureImporterPlatformSettings platformSettings)
         {
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
             AssetImporter importer = _srcAsepriteImporter != null ? (AssetImporter)_srcAsepriteImporter : _srcTextureImporter; 
 #else
             AssetImporter importer = _srcTextureImporter;

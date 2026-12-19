@@ -27,12 +27,7 @@ namespace LDtkUnity.Editor
             text = "Internal Icons Texture",
             tooltip = "LDtk has a tileset image embedded in LDtk, but cannot be redistributed in any way.\n" +
                       "Because it was customized to include some extra icons created by deepnight, it is only available to download from the LDtk repository.",
-            
-#if UNITY_2021_1_OR_NEWER
             image = LDtkIconUtility.GetUnityIcon("Settings")
-#else
-            image = EditorGUIUtility.IconContent("GameManager Icon").image
-#endif
         };
         
         private static readonly GUIContent GithubButton = new GUIContent

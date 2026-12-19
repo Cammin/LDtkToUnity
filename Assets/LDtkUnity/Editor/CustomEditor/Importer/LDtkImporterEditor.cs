@@ -39,11 +39,6 @@ namespace LDtkUnity.Editor
 
             Importer = (LDtkJsonImporter)target;
             _isBackupFile = Importer.IsBackupFile();
-
-#if !UNITY_2022_2_OR_NEWER
-            Entries = new ImportLogEntries(Importer.assetPath);
-            Entries.ReadTheEntries();
-#endif
         }
 
         protected override void Apply()

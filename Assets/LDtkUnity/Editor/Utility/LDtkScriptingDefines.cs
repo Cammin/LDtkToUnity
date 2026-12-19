@@ -40,13 +40,8 @@ namespace LDtkUnity.Editor
 
         private static string GetDefines(BuildTargetGroup current)
         {
-#if UNITY_2021_2_OR_NEWER
             NamedBuildTarget group = NamedBuildTarget.FromBuildTargetGroup(current);
-            string currentDefines = PlayerSettings.GetScriptingDefineSymbols(group);
-#else
-            string currentDefines = PlayerSettings.GetScriptingDefineSymbolsForGroup(current);
-#endif
-            return currentDefines;
+            return PlayerSettings.GetScriptingDefineSymbols(group);
         }
         
         private static void DrawButton()
@@ -78,11 +73,7 @@ namespace LDtkUnity.Editor
 
             void SetNewDefines(string newDefines)
             {
-#if UNITY_2021_2_OR_NEWER
                 PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.FromBuildTargetGroup(current), newDefines);
-#else
-                PlayerSettings.SetScriptingDefineSymbolsForGroup(current, newDefines);
-#endif
             }
         }
         

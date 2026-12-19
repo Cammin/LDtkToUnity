@@ -57,10 +57,7 @@ namespace LDtkUnity.Editor
                 return;
             }
 
-            float extraY = 22;
-#if UNITY_2021_2_OR_NEWER
-            extraY = 0;
-#endif
+            float extraY = 0;
             const int paddingFromEdge = 5;
             
             Rect rect = new Rect(paddingFromEdge, paddingFromEdge + extraY, 10, 10);

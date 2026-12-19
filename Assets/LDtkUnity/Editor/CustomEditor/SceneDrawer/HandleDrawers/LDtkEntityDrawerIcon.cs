@@ -68,9 +68,6 @@ namespace LDtkUnity.Editor
             float y = _imageArea.height / 2;
             Vector2 pos = new Vector2(x, y);
             
-#if !UNITY_2021_2_OR_NEWER
-            pos.y += 2;
-#endif
             _imageArea.position = HandleUtil.GetPositionForWorldPointSizedRect(_imageArea.position, false);
             
             OffsetToNextUI = pos;

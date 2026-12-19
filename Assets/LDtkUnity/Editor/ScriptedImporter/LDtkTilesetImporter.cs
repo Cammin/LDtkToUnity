@@ -8,7 +8,7 @@ using UnityEngine;
 using Debug = UnityEngine.Debug;
 using UnityEditor.AssetImporters;
 
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
 using UnityEditor.U2D.Aseprite;
 #endif
 
@@ -57,7 +57,7 @@ namespace LDtkUnity.Editor
         private LDtkTilesetDefinitionWrapper _definition;
         private TilesetDefinition _json;
         
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
         private AsepriteImporter _srcAsepriteImporter;
 #endif
         private TextureImporter _srcTextureImporter;
@@ -267,7 +267,7 @@ namespace LDtkUnity.Editor
         private TextureImporterSettings GetTextureImporterSettings()
         {
             TextureImporterSettings importerSettings = new TextureImporterSettings();
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
             if (_srcAsepriteImporter)
             {
                 _srcAsepriteImporter.ReadTextureSettings(importerSettings);
@@ -282,7 +282,7 @@ namespace LDtkUnity.Editor
 
         private TextureImporterPlatformSettings GetTextureImporterPlatformSettings()
         {
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
             if (_srcAsepriteImporter)
             {
                 return _srcAsepriteImporter.GetImporterPlatformSettings(EditorUserBuildSettings.activeBuildTarget);
@@ -425,7 +425,7 @@ namespace LDtkUnity.Editor
             //Then check aseprite
             if (LDtkRelativeGetterTilesetTexture.IsAsepriteAsset(texturePath))
             {
-#if LDTK_UNITY_ASEPRITE && UNITY_2021_3_OR_NEWER
+#if LDTK_UNITY_ASEPRITE
                 _srcAsepriteImporter = (AsepriteImporter)GetAtPath(texturePath);
                 if (_srcAsepriteImporter == null)
                 {
