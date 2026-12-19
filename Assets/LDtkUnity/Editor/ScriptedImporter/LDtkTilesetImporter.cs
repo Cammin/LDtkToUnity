@@ -7,11 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 using UnityEditor.AssetImporters;
-
-#if LDTK_UNITY_ASEPRITE
 using UnityEditor.U2D.Aseprite;
-#endif
-
 
 namespace LDtkUnity.Editor
 {
@@ -57,9 +53,7 @@ namespace LDtkUnity.Editor
         private LDtkTilesetDefinitionWrapper _definition;
         private TilesetDefinition _json;
         
-#if LDTK_UNITY_ASEPRITE
         private AsepriteImporter _srcAsepriteImporter;
-#endif
         private TextureImporter _srcTextureImporter;
         private LDtkTilesetFile _tilesetFile;
         private string _texturePath;
@@ -267,13 +261,11 @@ namespace LDtkUnity.Editor
         private TextureImporterSettings GetTextureImporterSettings()
         {
             TextureImporterSettings importerSettings = new TextureImporterSettings();
-#if LDTK_UNITY_ASEPRITE
             if (_srcAsepriteImporter)
             {
                 _srcAsepriteImporter.ReadTextureSettings(importerSettings);
             }
             else
-#endif
             {
                 _srcTextureImporter.ReadTextureSettings(importerSettings);
             }
@@ -282,12 +274,10 @@ namespace LDtkUnity.Editor
 
         private TextureImporterPlatformSettings GetTextureImporterPlatformSettings()
         {
-#if LDTK_UNITY_ASEPRITE
             if (_srcAsepriteImporter)
             {
                 return _srcAsepriteImporter.GetImporterPlatformSettings(EditorUserBuildSettings.activeBuildTarget);
             }
-#endif
             
             string platform = EditorUserBuildSettings.activeBuildTarget.ToString();
             TextureImporterPlatformSettings platformSettings = _srcTextureImporter.GetPlatformTextureSettings(platform);
@@ -425,18 +415,12 @@ namespace LDtkUnity.Editor
             //Then check aseprite
             if (LDtkRelativeGetterTilesetTexture.IsAsepriteAsset(texturePath))
             {
-#if LDTK_UNITY_ASEPRITE
                 _srcAsepriteImporter = (AsepriteImporter)GetAtPath(texturePath);
                 if (_srcAsepriteImporter == null)
                 {
                     Logger.LogError($"Tried to build tileset {AssetName}, but the aseprite importer was not found at \"{texturePath}\". Is this tileset asset in a folder relative to the LDtk project file? Ensure that it's relativity is maintained if the project was moved also.");
                     return false;
                 }
-#else
-                string fileName = Path.GetFileName(texturePath);
-                Logger.LogError($"Tried loading an aseprite file \"{fileName}\", but the aseprite importer is not installed or below version 1.0.0. Add: com.unity.2d.aseprite. Requires Unity 2021.3.15 or newer");
-                return false;
-#endif
             }
             else
             {

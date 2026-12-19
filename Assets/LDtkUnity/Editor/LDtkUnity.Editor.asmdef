@@ -2,12 +2,12 @@
     "name": "LDtkUnity.Editor",
     "rootNamespace": "",
     "references": [
-        "LDtkUnity.Runtime",
+        "GUID:831b458ef8919c24ea12fb444fc41310",
         "GUID:b8626bb53c8d5124086bab42e695f7f6",
-        "Unity.2D.Sprite.Editor",
-        "Unity.InternalAPIEditorBridge.004",
-        "Unity.2D.Aseprite.Editor",
-        "Unity.2D.Aseprite.Common"
+        "GUID:2c573e6b271651846a79655161004c5b",
+        "GUID:e82a1317b8108c44084d98d365004e07",
+        "GUID:1c0efac71f61649eab4850fa3687d8a4",
+        "GUID:cafadeef5bfa1499992661a7b64e12fb"
     ],
     "includePlatforms": [
         "Editor"
@@ -30,11 +30,6 @@
             "name": "com.unity.addressables",
             "expression": "1.8.5",
             "define": "LDTK_UNITY_ADDRESSABLES"
-        },
-        {
-            "name": "com.unity.2d.aseprite",
-            "expression": "1.0.0",
-            "define": "LDTK_UNITY_ASEPRITE"
         }
     ],
     "noEngineReferences": false
