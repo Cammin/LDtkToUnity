@@ -6,7 +6,7 @@
   "documentationUrl": "https://cammin.github.io/LDtkToUnity/",
   "changelogUrl": "https://github.com/Cammin/LDtkToUnity/blob/master/Assets/LDtkUnity/CHANGELOG.md",
   "licensesUrl": "https://github.com/Cammin/LDtkToUnity/blob/master/Assets/LDtkUnity/LICENSE.md",
-  "unity": "2019.3",
+  "unity": "6000.0",
   "keywords": [
     "tools",
     "editor",
