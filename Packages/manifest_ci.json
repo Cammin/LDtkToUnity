@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "com.unity.2d.sprite": "1.0.0",
+	"com.unity.2d.aseprite": "1.0.0",
     "com.unity.test-framework": "1.4.5",
     "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.modules.physics2d": "1.0.0",
