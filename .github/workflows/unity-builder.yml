@@ -18,7 +18,7 @@ jobs:
                     #- WebGL
                 unityVersion: # All are LTS except minimum supported version
                     - 6000.0.64f1
-                    - 6000.3.30f1
+                    - 6000.3.28f1
                     #- 6000.7.1f1
                 #include:
                     #- targetPlatform: WebGL
