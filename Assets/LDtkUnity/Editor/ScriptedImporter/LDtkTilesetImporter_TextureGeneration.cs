@@ -90,7 +90,7 @@ namespace LDtkUnity.Editor
             LDtkProfiler.BeginSample("TextureGeneration.Generate");
             output = TextureGeneration.Generate(
                 ImportContext, pixels, copy.width, copy.height, sprites,
-                platformSettings, importerSettings, string.Empty, _secondaryTextures);
+                platformSettings, importerSettings, _secondaryTextures);
             LDtkProfiler.EndSample();
             
             return true;

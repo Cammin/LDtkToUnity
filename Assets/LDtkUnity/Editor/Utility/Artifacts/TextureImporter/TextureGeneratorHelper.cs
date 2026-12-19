@@ -92,14 +92,6 @@ namespace LDtkUnity.Editor
     internal class TextureSpriteSettings : ITextureSettings
     {
         [SerializeField]
-        string m_PackingTag;
-        public string packingTag
-        {
-            get { return m_PackingTag; }
-            set { m_PackingTag = value; }
-        }
-
-        [SerializeField]
         float m_PixelsPerUnit;
         public float pixelsPerUnit
         {
@@ -128,15 +120,13 @@ namespace LDtkUnity.Editor
 
         public TextureSpriteSettings()
         {
-            packingTag = "";
             pixelsPerUnit = 100;
             meshType = SpriteMeshType.Tight;
             extrudeEdges = 1;
         }
 
-        public TextureSpriteSettings(string packingTag, int pixelsPerUnit, SpriteMeshType meshType, uint extrudeEdges, bool qualifyForPacking, SpriteImportData[] spriteSheetData = null)
+        public TextureSpriteSettings(int pixelsPerUnit, SpriteMeshType meshType, uint extrudeEdges, bool qualifyForPacking, SpriteImportData[] spriteSheetData = null)
         {
-            this.packingTag = packingTag;
             this.pixelsPerUnit = pixelsPerUnit;
             this.meshType = meshType;
             this.extrudeEdges = extrudeEdges;
@@ -149,7 +139,6 @@ namespace LDtkUnity.Editor
             settings.textureImporterSettings.spritePixelsPerUnit = pixelsPerUnit;
             settings.textureImporterSettings.spriteMeshType = meshType;
             settings.textureImporterSettings.spriteExtrude = extrudeEdges;
-            settings.spritePackingTag = packingTag;
             settings.qualifyForSpritePacking = qualifyForPacking;
             settings.spriteImportData = spriteSheetData;
         }

@@ -16,7 +16,6 @@ namespace LDtkUnity.Editor
             //in List<TextureImporterPlatformSettings> allPlatformSettings,
             TextureImporterPlatformSettings platformSettings,
             in TextureImporterSettings textureImporterSettings,
-            string spritePackingTag, 
             SecondarySpriteTexture[] secondarySpriteTextures
         )
         {
@@ -42,8 +41,7 @@ namespace LDtkUnity.Editor
                 Debug.Assert(textureImporterSettings.textureType == TextureImporterType.Sprite, "Texture type must be Sprite");
                 
                 var textureSpriteSettings = textureImporterSettings.ExtractTextureSpriteSettings();
-                textureSpriteSettings.packingTag = spritePackingTag;
-                textureSpriteSettings.qualifyForPacking = !string.IsNullOrEmpty(spritePackingTag);
+                textureSpriteSettings.qualifyForPacking = false;
                 textureSpriteSettings.spriteSheetData = new SpriteImportData[sprites.Length];
                 textureSettings.npotScale = TextureImporterNPOTScale.None;
                 textureSettings.secondaryTextures = secondarySpriteTextures;
