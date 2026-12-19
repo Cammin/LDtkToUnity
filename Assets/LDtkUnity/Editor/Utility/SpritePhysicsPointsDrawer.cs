@@ -44,15 +44,34 @@ namespace LDtkUnity.Editor
         private void DrawShapes()
         {
             List<Vector2> shapePoints = new List<Vector2>();
-            for (int i = 0; i < _sprite.GetPhysicsShapeCount(); i++)
+            for (int i = 0; i < GetPhysicsOutlineCount(); i++)
             {
-                _sprite.GetPhysicsShape(i, shapePoints);
+                GetPhysicsOutline(i, shapePoints);
                 Vector2[] drawPoints = shapePoints.Select(ConvertPhysicsPoint).ToArray();
                 DrawShape(drawPoints);
                 DrawPoints(drawPoints);
                 shapePoints.Clear();
             }
         }
+
+        private int GetPhysicsOutlineCount()
+        {
+#if UNITY_7000_0_OR_NEWER
+            return _sprite.GetPhysicsOutlineCount();
+#else
+            return _sprite.GetPhysicsShapeCount();
+#endif
+        }
+
+        private void GetPhysicsOutline(int i, List<Vector2> shapePoints)
+        {
+#if UNITY_7000_0_OR_NEWER
+            _sprite.GetPhysicsOutline(i, shapePoints);
+#else
+            _sprite.GetPhysicsShape(i, shapePoints);
+#endif
+        }
+        
 
         private void DrawShape(Vector2[] drawPoints)
         {

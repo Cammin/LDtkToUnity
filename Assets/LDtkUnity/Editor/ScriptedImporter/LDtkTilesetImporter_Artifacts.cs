@@ -155,13 +155,21 @@ namespace LDtkUnity.Editor
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("OverridePhysicsShape");
+#if UNITY_7000_0_OR_NEWER
+            spr.OverridePhysicsOutline(newShapes);
+#else
             spr.OverridePhysicsShape(newShapes);
+#endif
             LDtkProfiler.EndSample();
         }
         
         Tile.ColliderType GetColliderTypeForSprite(Sprite spr)
         {
+#if UNITY_7000_0_OR_NEWER
+            int shapeCount = spr.GetPhysicsOutlineCount();
+#else
             int shapeCount = spr.GetPhysicsShapeCount();
+#endif
             if (shapeCount == 0)
             {
                 return Tile.ColliderType.None;
@@ -169,7 +177,13 @@ namespace LDtkUnity.Editor
             if (shapeCount == 1)
             {
                 List<Vector2> list = new List<Vector2>();
+                
+#if UNITY_7000_0_OR_NEWER
+                spr.GetPhysicsOutline(0, list);
+#else
                 spr.GetPhysicsShape(0, list);
+#endif
+
                 if (IsShapeSetForGrid(list))
                 {
                     return Tile.ColliderType.Grid;
