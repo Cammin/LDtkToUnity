@@ -1,6 +1,6 @@
 ![LDtkToUnity](DocFX/images/img_logo_GitHub.png)  
 [![OpenUPM](https://img.shields.io/npm/v/com.cammin.ldtkunity?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.cammin.ldtkunity/)
-[![Compatibility](https://img.shields.io/badge/-2019.3+-11191F?logo=Unity)](https://unity3d.com/get-unity/download/archive)
+[![Compatibility](https://img.shields.io/badge/-6000.0+-11191F?logo=Unity)](https://unity3d.com/get-unity/download/archive)
 [![GitHub Repo stars](https://img.shields.io/github/stars/Cammin/LDtkUnity?color=%23dca&label=%E2%AD%90)](https://github.com/Cammin/LDtkToUnity)
 [![Downloads](https://img.shields.io/badge/dynamic/json?color=brightgreen&label=downloads&query=%24.downloads&suffix=%2Fmonth&url=https%3A%2F%2Fpackage.openupm.com%2Fdownloads%2Fpoint%2Flast-month%2Fcom.cammin.ldtkunity)](https://openupm.com/packages/com.cammin.ldtkunity/)
 [![Discord](https://img.shields.io/badge/Discord-7789FF?logo=Discord)](https://discord.gg/7RPGAW9dJx)  
