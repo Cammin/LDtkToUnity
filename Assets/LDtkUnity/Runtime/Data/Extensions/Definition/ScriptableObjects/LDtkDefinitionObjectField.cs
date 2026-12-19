@@ -34,7 +34,7 @@ namespace LDtkUnity
         [field: SerializeField] public bool CanBeNull { get; private set; }
         
         [field: Tooltip("Default value if selected value is null or invalid.")]
-        [field: SerializeField] public object DefaultOverride { get; private set; }
+        public object DefaultOverride { get; private set; } //todo
         
         [field: Tooltip("User defined documentation for this field to provide help/tips to level designers about accepted values.")]
         [field: SerializeField] public string Doc { get; private set; }

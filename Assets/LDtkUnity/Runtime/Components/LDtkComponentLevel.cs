@@ -88,7 +88,7 @@ namespace LDtkUnity
         [field: SerializeField] public Vector2 BgPivot { get; private set; }
         
         [field: Tooltip("Position informations of the background image, if there is one.")]
-        [field: SerializeField] public LevelBackgroundPosition BgPos { get; private set; }
+        public LevelBackgroundPosition BgPos { get; private set; } //todo make serializable
         
         [field: Tooltip("If TRUE, the level identifier will always automatically use the naming pattern as defined in `Project.levelNamePattern`. Becomes FALSE if the identifier is manually modified by user.")]
         [field: SerializeField] public bool UseAutoIdentifier { get; private set; }
