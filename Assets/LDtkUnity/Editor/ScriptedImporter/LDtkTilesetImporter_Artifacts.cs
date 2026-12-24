@@ -155,7 +155,7 @@ namespace LDtkUnity.Editor
             LDtkProfiler.EndSample();
             
             LDtkProfiler.BeginSample("OverridePhysicsShape");
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             spr.OverridePhysicsOutline(newShapes);
 #else
             spr.OverridePhysicsShape(newShapes);
@@ -165,7 +165,7 @@ namespace LDtkUnity.Editor
         
         Tile.ColliderType GetColliderTypeForSprite(Sprite spr)
         {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             int shapeCount = spr.GetPhysicsOutlineCount();
 #else
             int shapeCount = spr.GetPhysicsShapeCount();
@@ -178,7 +178,7 @@ namespace LDtkUnity.Editor
             {
                 List<Vector2> list = new List<Vector2>();
                 
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
                 spr.GetPhysicsOutline(0, list);
 #else
                 spr.GetPhysicsShape(0, list);

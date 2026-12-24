@@ -56,7 +56,7 @@ namespace LDtkUnity.Editor
 
         private int GetPhysicsOutlineCount()
         {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             return _sprite.GetPhysicsOutlineCount();
 #else
             return _sprite.GetPhysicsShapeCount();
@@ -65,7 +65,7 @@ namespace LDtkUnity.Editor
 
         private void GetPhysicsOutline(int i, List<Vector2> shapePoints)
         {
-#if UNITY_7000_0_OR_NEWER
+#if UNITY_6000_7_OR_NEWER
             _sprite.GetPhysicsOutline(i, shapePoints);
 #else
             _sprite.GetPhysicsShape(i, shapePoints);
