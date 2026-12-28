@@ -129,16 +129,14 @@ namespace LDtkUnity.Editor
         
         private byte[] GetFileHash()
         {
-            HashAlgorithm sha1 = HashAlgorithm.Create();
-            
-            FileStream stream = new FileStream(_assetPath, FileMode.Open, FileAccess.Read);
-            using (stream)
-            {
-                LDtkProfiler.BeginSample("ComputeHash");
-                byte[] hash = sha1.ComputeHash(stream);
-                LDtkProfiler.EndSample();
-                return hash;
-            }
+            using FileStream stream = new FileStream(_assetPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using SHA256 hasher = SHA256.Create();
+
+            LDtkProfiler.BeginSample("ComputeHash");
+            byte[] hash = hasher.ComputeHash(stream);
+            LDtkProfiler.EndSample();
+
+            return hash;
         }
         
         private bool CompareHash(byte[] lhs, byte[] rhs)
